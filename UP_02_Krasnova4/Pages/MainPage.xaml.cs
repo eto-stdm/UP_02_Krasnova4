@@ -23,6 +23,24 @@ namespace UP_02_Krasnova4.Pages
         public MainPage()
         {
             InitializeComponent();
+
+            if (Core.CurrentUser == null) { FIOTB.Text += "Гость"; }
+            else { FIOTB.Text += Core.CurrentUser.fio; }
+        }
+
+        private void ProductsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            SecondFrame.NavigationService.Navigate(new CatalogPage());
+        }
+
+        private void OrdersBtn_Click(object sender, RoutedEventArgs e)
+        {
+            SecondFrame.NavigationService.Navigate(new OrdersPage());
+        }
+
+        private void ExitBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new SignInPage());
         }
     }
 }

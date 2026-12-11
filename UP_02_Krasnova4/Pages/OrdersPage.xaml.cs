@@ -16,11 +16,11 @@ using System.Windows.Shapes;
 namespace UP_02_Krasnova4.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для SignUpPage.xaml
+    /// Логика взаимодействия для OrdersPage.xaml
     /// </summary>
-    public partial class SignUpPage : Page
+    public partial class OrdersPage : Page
     {
-        public SignUpPage()
+        public OrdersPage()
         {
             InitializeComponent();
         }

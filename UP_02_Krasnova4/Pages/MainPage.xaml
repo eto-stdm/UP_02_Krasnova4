@@ -8,7 +8,22 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="MainPage">
 
-    <Grid>
-        
-    </Grid>
+    <StackPanel>
+        <Grid Height="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Image Source="/Images/icon.png"/>
+            <Button x:Name="ProductsBtn" Grid.Column="1" Content="Товары" Click="ProductsBtn_Click"/>
+            <Button x:Name="OrdersBtn" Grid.Column="2" Content="Заказы" Click="OrdersBtn_Click"/>
+            <Button x:Name="ExitBtn" Grid.Column="3" Content="Выход из аккаунта" Click="ExitBtn_Click"/>
+            <TextBlock x:Name="FIOTB" Grid.Column="4" Text="ФИО: " VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid>
+        <Frame x:Name="SecondFrame" Source="CatalogPage.xaml" NavigationUIVisibility="Hidden"/>
+    </StackPanel>
 </Page>
