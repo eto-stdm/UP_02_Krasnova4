@@ -9,7 +9,54 @@
       Title="Каталог">
 
     <Grid>
-        <ListBox x:Name="ProductsLB" Width="780" ScrollViewer.HorizontalScrollBarVisibility="Disabled"  VirtualizingPanel.ScrollUnit="Pixel">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+            <WrapPanel x:Name="FilterPanel" Grid.Row="0" Margin="0,0,0,10">
+                <!-- Поиск -->
+                <StackPanel Margin="0,0,15,5">
+                    <TextBlock Text="Поиск:"/>
+                    <TextBox x:Name="SearchTB" Width="210" Height="28" VerticalContentAlignment="Center"
+                 TextChanged="SearchTB_TextChanged"/>
+                </StackPanel>
+
+                <!-- Сортировка -->
+                <StackPanel Margin="0,0,15,5">
+                    <TextBlock Text="Сортировка:"/>
+                    <ComboBox x:Name="SortCB" Width="210" Height="28" SelectedIndex="0"
+                  SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Без сортировки"/>
+                        <ComboBoxItem Content="По цене (возрастание)"/>
+                        <ComboBoxItem Content="По цене (убывание)"/>
+                        <ComboBoxItem Content="По количеству (возрастание)"/>
+                        <ComboBoxItem Content="По количеству (убывание)"/>
+                        <ComboBoxItem Content="По скидке (возрастание)"/>
+                        <ComboBoxItem Content="По скидке (убывание)"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Фильтрация по скидке -->
+                <StackPanel Margin="0,0,15,5">
+                    <TextBlock Text="Размер скидки:"/>
+                    <ComboBox x:Name="DiscountFilterCB" Width="180" Height="28" SelectedIndex="0"
+                  SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Все диапазоны"/>
+                        <ComboBoxItem Content="0-11,99%"/>
+                        <ComboBoxItem Content="12-18,99%"/>
+                        <ComboBoxItem Content="19% и более"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button x:Name="ResetFilterBtn" Content="Сбросить фильтры" 
+        Width="120" Height="28" VerticalAlignment="Bottom" Margin="0,0,0,5"
+        Click="ResetFilterBtn_Click"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" x:Name="ProductsLB" Width="780" ScrollViewer.HorizontalScrollBarVisibility="Disabled"  VirtualizingPanel.ScrollUnit="Pixel">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid Width="780" Height="220" Background="{Binding RowBackground}">
@@ -42,5 +89,11 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button x:Name="AddBtn" Content="Добавление" Width="100" Height="30" Margin="10" Click="AddBtn_Click"/>
+            <Button x:Name="EditBtn" Content="Редактирование" Width="100" Height="30" Margin="10" Click="EditBtn_Click"/>
+            <Button x:Name="DeleteBtn" Content="Удаление" Width="100" Height="30" Margin="10" Click="DeleteBtn_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

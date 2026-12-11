@@ -35,7 +35,7 @@
           <Property Name="deliverydate" Type="datetime" />
           <Property Name="pvzid" Type="int" Nullable="false" />
           <Property Name="userid" Type="int" Nullable="false" />
-          <Property Name="code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="code" Type="int" Nullable="false" />
           <Property Name="statusid" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="OrderProduct">
@@ -350,7 +350,7 @@
           <Property Name="deliverydate" Type="DateTime" Precision="3" />
           <Property Name="pvzid" Type="Int32" Nullable="false" />
           <Property Name="userid" Type="Int32" Nullable="false" />
-          <Property Name="code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="code" Type="Int32" Nullable="false" />
           <Property Name="statusid" Type="Int32" Nullable="false" />
           <NavigationProperty Name="PVZ" Relationship="Self.FK_order__pvz_" FromRole="Order" ToRole="PVZ" />
           <NavigationProperty Name="Status" Relationship="Self.FK_order__status_" FromRole="Order" ToRole="Status" />

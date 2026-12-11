@@ -24,7 +24,7 @@ namespace UP_02_Krasnova4.Models
         public Nullable<System.DateTime> deliverydate { get; set; }
         public int pvzid { get; set; }
         public int userid { get; set; }
-        public string code { get; set; }
+        public int code { get; set; }
         public int statusid { get; set; }
     
         public virtual PVZ PVZ { get; set; }

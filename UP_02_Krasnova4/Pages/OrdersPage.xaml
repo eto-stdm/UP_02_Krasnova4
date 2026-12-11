@@ -9,6 +9,35 @@
       Title="OrdersPage">
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="OrdersLB" Width="780" ScrollViewer.HorizontalScrollBarVisibility="Disabled"  VirtualizingPanel.ScrollUnit="Pixel">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Width="780" Height="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="250"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="10">
+                            <TextBlock Text="{Binding code, StringFormat=Артикул заказа: {0}}"/>
+                            <TextBlock Text="{Binding Status.status1, StringFormat=Статус заказа: {0}}"/>
+                            <TextBlock Text="{Binding PVZ.Address, StringFormat=Адрес пункта выдачи: {0}}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding orderdate, StringFormat=Дата заказа: dd.MM.yyyy}"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding deliverydate, StringFormat=Дата доставки: dd.MM.yyyy}" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
         
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button x:Name="AddBtn" Content="Добавление" Width="100" Height="30" Margin="10" Click="AddBtn_Click"/>
+            <Button x:Name="EditBtn" Content="Редактирование" Width="100" Height="30" Margin="10" Click="EditBtn_Click"/>
+            <Button x:Name="DeleteBtn" Content="Удаление" Width="100" Height="30" Margin="10" Click="DeleteBtn_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

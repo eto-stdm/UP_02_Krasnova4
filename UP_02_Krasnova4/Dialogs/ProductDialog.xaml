@@ -1,0 +1,86 @@
+﻿<Window x:Class="UP_02_Krasnova4.Dialogs.ProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP_02_Krasnova4.Dialogs"
+        mc:Ignorable="d"
+        Title="ProductDialog" Height="640" Width="560"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="175"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 0. Артикул (id) — скрыт при добавлении, только для чтения при редактировании -->
+        <TextBlock x:Name="IdLabel" Grid.Row="0" Grid.Column="0" Text="Артикул (ID):" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="IdTB" Grid.Row="0" Grid.Column="1" IsReadOnly="True" Background="#F0F0F0" Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 1. Наименование (name) -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Наименование:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="NameTB" Grid.Row="1" Grid.Column="1" Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 2. Категория (cateqoryid) -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Категория:" VerticalAlignment="Center" Margin="0,5"/>
+        <ComboBox x:Name="CategoryCB" Grid.Row="2" Grid.Column="1" DisplayMemberPath="category" SelectedValuePath="id" Height="26" Margin="0,5"/>
+
+        <!-- 3. Производитель (manufacturerid) -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Производитель:" VerticalAlignment="Center" Margin="0,5"/>
+        <ComboBox x:Name="ManufacturerCB" Grid.Row="3" Grid.Column="1" DisplayMemberPath="manufacturer1" SelectedValuePath="id" Height="26" Margin="0,5"/>
+
+        <!-- 4. Поставщик (vendorid) -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Поставщик:" VerticalAlignment="Center" Margin="0,5"/>
+        <ComboBox x:Name="VendorCB" Grid.Row="4" Grid.Column="1" DisplayMemberPath="vendor1" SelectedValuePath="id" Height="26" Margin="0,5"/>
+
+        <!-- 5. Цена (price) -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Цена (руб.):" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="PriceTB" Grid.Row="5" Grid.Column="1" Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 6. Единица измерения (per) -->
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Единица измерения:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="PerTB" Grid.Row="6" Grid.Column="1" Text="шт." Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 7. Количество на складе (amount) -->
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Количество на складе:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="AmountTB" Grid.Row="7" Grid.Column="1" Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 8. Действующая скидка (dicsount) -->
+        <TextBlock Grid.Row="8" Grid.Column="0" Text="Действующая скидка (%):" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="DiscountTB" Grid.Row="8" Grid.Column="1" Height="26" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <!-- 9. Описание (description) -->
+        <TextBlock Grid.Row="9" Grid.Column="0" Text="Описание:" VerticalAlignment="Top" Margin="0,8"/>
+        <TextBox x:Name="DescriptionTB" Grid.Row="9" Grid.Column="1" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,5"/>
+
+        <!-- 10. Фото товара (picture) -->
+        <TextBlock Grid.Row="10" Grid.Column="0" Text="Изображение:" VerticalAlignment="Center" Margin="0,5"/>
+        <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,5">
+            <Border BorderBrush="Gray" BorderThickness="1" Width="135" Height="90">
+                <Image x:Name="ProductImage" Stretch="Uniform" Source="/Images/picture.png"/>
+            </Border>
+            <Button Content="Выбрать фото..." Width="125" Height="32" Margin="15,0,0,0" Click="SelectImageBtn_Click"/>
+        </StackPanel>
+
+        <!-- 11. Кнопки -->
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Сохранить" Width="115" Height="34" Margin="0,0,10,0" Click="SaveBtn_Click"/>
+            <Button Content="Отмена" Width="115" Height="34" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
