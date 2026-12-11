@@ -26,6 +26,8 @@ namespace UP_02_Krasnova4.Pages
 
             if (Core.CurrentUser == null) { FIOTB.Text += "Гость"; }
             else { FIOTB.Text += Core.CurrentUser.fio; }
+
+            if (Core.CurrentUser == null || Core.CurrentUser.roleid == 3) { OrdersBtn.IsEnabled = false; }
         }
 
         private void ProductsBtn_Click(object sender, RoutedEventArgs e)

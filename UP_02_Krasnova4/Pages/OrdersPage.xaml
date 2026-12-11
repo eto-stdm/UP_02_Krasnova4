@@ -34,7 +34,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
         
-        <StackPanel Grid.Row="2" Orientation="Horizontal">
+        <StackPanel x:Name="CRUDSP" Grid.Row="2" Orientation="Horizontal">
             <Button x:Name="AddBtn" Content="Добавление" Width="100" Height="30" Margin="10" Click="AddBtn_Click"/>
             <Button x:Name="EditBtn" Content="Редактирование" Width="100" Height="30" Margin="10" Click="EditBtn_Click"/>
             <Button x:Name="DeleteBtn" Content="Удаление" Width="100" Height="30" Margin="10" Click="DeleteBtn_Click"/>

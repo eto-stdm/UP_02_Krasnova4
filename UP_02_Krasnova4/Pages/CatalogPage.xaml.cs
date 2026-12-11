@@ -27,8 +27,16 @@ namespace UP_02_Krasnova4.Pages
         public CatalogPage()
         {
             InitializeComponent();
-
             ListBoxUpdate();
+
+            if (Core.CurrentUser == null || Core.CurrentUser.roleid == 3) {
+                FilterSP.Visibility = Visibility.Hidden;
+            }
+
+            if (Core.CurrentUser.roleid != 1)
+            {
+                CRUDSP.Visibility = Visibility.Hidden;
+            }
         }
 
         private void ListBoxUpdate()

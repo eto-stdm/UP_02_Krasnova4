@@ -25,8 +25,12 @@ namespace UP_02_Krasnova4.Pages
         public OrdersPage()
         {
             InitializeComponent();
-
             OrdersLB.ItemsSource = Core.Context.Order.ToList();
+
+            if (Core.CurrentUser.roleid != 1)
+            {
+                CRUDSP.Visibility = Visibility.Hidden;
+            }
         }
 
         private void ListBoxUpdate()
