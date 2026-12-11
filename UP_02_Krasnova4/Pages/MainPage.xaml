@@ -8,22 +8,27 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="MainPage">
 
-    <StackPanel>
-        <Grid Height="30">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="50"/>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50"/>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
 
-            <Image Source="/Images/icon.png"/>
-            <Button x:Name="ProductsBtn" Grid.Column="1" Content="Товары" Click="ProductsBtn_Click"/>
-            <Button x:Name="OrdersBtn" Grid.Column="2" Content="Заказы" Click="OrdersBtn_Click"/>
-            <Button x:Name="ExitBtn" Grid.Column="3" Content="Выход из аккаунта" Click="ExitBtn_Click"/>
-            <TextBlock x:Name="FIOTB" Grid.Column="4" Text="ФИО: " VerticalAlignment="Center" HorizontalAlignment="Center"/>
-        </Grid>
-        <Frame x:Name="SecondFrame" Source="CatalogPage.xaml" NavigationUIVisibility="Hidden"/>
-    </StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+
+        
+        <Image Source="/Images/icon.png"/>
+        <Button x:Name="ProductsBtn" Grid.Column="1" Grid.Row="0" Content="Товары" Click="ProductsBtn_Click"/>
+        <Button x:Name="OrdersBtn" Grid.Column="2" Grid.Row="0" Content="Заказы" Click="OrdersBtn_Click"/>
+        <Button x:Name="ExitBtn" Grid.Column="3" Grid.Row="0" Content="Выход из аккаунта" Click="ExitBtn_Click"/>
+        <TextBlock x:Name="FIOTB" Grid.Column="4" Grid.Row="0" Text="ФИО: " VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+        <Frame x:Name="SecondFrame" Grid.Column="0" Grid.ColumnSpan="5" Grid.Row="1" Source="CatalogPage.xaml" NavigationUIVisibility="Hidden"/>
+    </Grid>
 </Page>

@@ -23,6 +23,8 @@ namespace UP_02_Krasnova4.Pages
         public CatalogPage()
         {
             InitializeComponent();
+
+            ProductsLB.ItemsSource = Core.Context.Product.ToList();
         }
     }
 }

@@ -6,9 +6,41 @@
       xmlns:local="clr-namespace:UP_02_Krasnova4.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="CatalogPage">
+      Title="Каталог">
 
     <Grid>
-        
+        <ListBox x:Name="ProductsLB" Width="780" ScrollViewer.HorizontalScrollBarVisibility="Disabled"  VirtualizingPanel.ScrollUnit="Pixel">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Width="780" Height="220" Background="{Binding RowBackground}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.Column="0" Source="{Binding FullPicturePath}" Margin="10"/>
+                        <StackPanel Grid.Column="1" Margin="10">
+                            <TextBlock Text="{Binding CatAndName}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding description, StringFormat=Описание товара: {0}}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Manufacturer.manufacturer1, StringFormat=Производитель: {0}}"/>
+                            <TextBlock Text="{Binding Vendor.vendor1, StringFormat=Поставщик: {0}}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="{Binding price, StringFormat={}{0:N2} руб.}"
+                                   Foreground="{Binding OldPriceColor}"
+                                   TextDecorations="{Binding PriceDecoration}"
+                                   Margin="0,0,8,0"/>
+
+                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:N2} руб.}"
+                                   Foreground="Black"
+                                   Visibility="{Binding HasDiscountVisibility}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding per, StringFormat=Единица измерения: {0}}"/>
+                            <TextBlock Text="{Binding amount, StringFormat=Количество на складе: {0} шт.}"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding dicsount, StringFormat=Скидка: {0}%}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Page>
