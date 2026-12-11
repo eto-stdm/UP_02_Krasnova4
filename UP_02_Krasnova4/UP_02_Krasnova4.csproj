@@ -118,59 +118,62 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Models\Catagory.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+    <Compile Include="Models\Category.cs">
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\City.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fio.cs">
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Manufacturer.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Order.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderProduct.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Product.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PVZ.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Role.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Status.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Street.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\toys.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>toys.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\toys.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>toys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\toys.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>toys.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\User.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\velosipedi.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>velosipedi.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\velosipedi.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>velosipedi.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\velosipedi.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>velosipedi.edmx</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Vendor.cs">
-      <DependentUpon>velosipedi.tt</DependentUpon>
+      <DependentUpon>toys.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\CatalogPage.xaml.cs">
       <DependentUpon>CatalogPage.xaml</DependentUpon>
@@ -201,12 +204,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="Models\velosipedi.edmx">
+    <EntityDeploy Include="Models\toys.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>velosipedi.Designer.cs</LastGenOutput>
+      <LastGenOutput>toys.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="Models\velosipedi.edmx.diagram">
-      <DependentUpon>velosipedi.edmx</DependentUpon>
+    <None Include="Models\toys.edmx.diagram">
+      <DependentUpon>toys.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -216,21 +219,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Models\velosipedi.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>velosipedi.edmx</DependentUpon>
-      <LastGenOutput>velosipedi.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="Models\velosipedi.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>velosipedi.edmx</DependentUpon>
-      <LastGenOutput>velosipedi.cs</LastGenOutput>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="icon.ico" />
@@ -247,6 +235,21 @@
     <Resource Include="Images\icon.jpg" />
     <Resource Include="Images\icon.png" />
     <Resource Include="Images\picture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Models\toys.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>toys.edmx</DependentUpon>
+      <LastGenOutput>toys.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\toys.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>toys.edmx</DependentUpon>
+      <LastGenOutput>toys.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

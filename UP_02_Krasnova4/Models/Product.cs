@@ -22,16 +22,16 @@ namespace UP_02_Krasnova4.Models
         public string id { get; set; }
         public string name { get; set; }
         public string per { get; set; }
-        public decimal price { get; set; }
+        public int price { get; set; }
         public int vendorid { get; set; }
         public int manufacturerid { get; set; }
         public int categoryid { get; set; }
-        public int dicsount { get; set; }
+        public int discount { get; set; }
         public int amount { get; set; }
         public string description { get; set; }
         public string picture { get; set; }
     
-        public virtual Catagory Catagory { get; set; }
+        public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
         public virtual Vendor Vendor { get; set; }

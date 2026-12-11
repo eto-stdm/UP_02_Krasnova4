@@ -12,16 +12,16 @@ namespace UP_02_Krasnova4.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Catagory
+    public partial class Fio
     {
-        public Catagory()
+        public Fio()
         {
-            this.Product = new HashSet<Product>();
+            this.User = new HashSet<User>();
         }
     
         public int id { get; set; }
-        public string category { get; set; }
+        public string fio1 { get; set; }
     
-        public virtual ICollection<Product> Product { get; set; }
+        public virtual ICollection<User> User { get; set; }
     }
 }

@@ -25,7 +25,7 @@ namespace UP_02_Krasnova4.Models
 
         public string CatAndName
         {
-            get { return $"{Catagory.category} | {name}"; }
+            get { return $"{Category.categoryid} | {name}"; }
         }
 
         public string RowBackground
@@ -33,10 +33,10 @@ namespace UP_02_Krasnova4.Models
             get
             {
                 if (amount <= 0) // Если товара нет на складе
-                    return "LightGray"; // Серый цвет (можно указать свой hex, например "#D3D3D3")
+                    return "LightBlue"; // Серый цвет (можно указать свой hex, например "#D3D3D3")
 
-                if (dicsount > 15) // Если скидка больше 15%
-                    return "#483D8B";
+                if (discount > 17) // Если скидка больше 17%
+                    return "#FFDEAD";
 
                 return "Transparent"; // Обычный фон для остальных
             }
@@ -47,17 +47,17 @@ namespace UP_02_Krasnova4.Models
         {
             get
             {
-                if (dicsount > 0)
-                    return price * (100 - dicsount) / 100m;
+                if (discount > 0)
+                    return price * (100 - discount) / 100m;
                 return price;
             }
         }
 
         // 3. Показывать ли старую перечеркнутую цену (только если есть скидка)
-        public Visibility HasDiscountVisibility => dicsount > 0 ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility HasDiscountVisibility => discount > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         // 4. Форматирование старой цены (если скидки нет — просто обычная цена)
-        public TextDecorationCollection PriceDecoration => dicsount > 0 ? TextDecorations.Strikethrough : null;
-        public string OldPriceColor => dicsount > 0 ? "Red" : "Black";
+        public TextDecorationCollection PriceDecoration => discount > 0 ? TextDecorations.Strikethrough : null;
+        public string OldPriceColor => discount > 0 ? "Red" : "Black";
     }
 }

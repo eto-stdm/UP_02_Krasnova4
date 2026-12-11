@@ -38,7 +38,7 @@
 
         <!-- 2. Категория (cateqoryid) -->
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Категория:" VerticalAlignment="Center" Margin="0,5"/>
-        <ComboBox x:Name="CategoryCB" Grid.Row="2" Grid.Column="1" DisplayMemberPath="category" SelectedValuePath="id" Height="26" Margin="0,5"/>
+        <ComboBox x:Name="CategoryCB" Grid.Row="2" Grid.Column="1" DisplayMemberPath="categoryid" SelectedValuePath="id" Height="26" Margin="0,5"/>
 
         <!-- 3. Производитель (manufacturerid) -->
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Производитель:" VerticalAlignment="Center" Margin="0,5"/>

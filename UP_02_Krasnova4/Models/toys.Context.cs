@@ -13,10 +13,10 @@ namespace UP_02_Krasnova4.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class up02_1Entities : DbContext
+    public partial class up02_2Entities : DbContext
     {
-        public up02_1Entities()
-            : base("name=up02_1Entities")
+        public up02_2Entities()
+            : base("name=up02_2Entities")
         {
         }
     
@@ -25,8 +25,9 @@ namespace UP_02_Krasnova4.Models
             throw new UnintentionalCodeFirstException();
         }
     
-        public DbSet<Catagory> Catagory { get; set; }
+        public DbSet<Category> Category { get; set; }
         public DbSet<City> City { get; set; }
+        public DbSet<Fio> Fio { get; set; }
         public DbSet<Manufacturer> Manufacturer { get; set; }
         public DbSet<Order> Order { get; set; }
         public DbSet<OrderProduct> OrderProduct { get; set; }

@@ -4,13 +4,13 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище up02_1Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="Catagory">
+      <Schema Namespace="Хранилище up02_2Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category">
           <Key>
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="category" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="categoryid" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="City">
           <Key>
@@ -18,6 +18,13 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="city" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Fio">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fio" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Manufacturer">
           <Key>
@@ -54,11 +61,11 @@
           <Property Name="id" Type="nvarchar" MaxLength="6" Nullable="false" />
           <Property Name="name" Type="nvarchar(max)" Nullable="false" />
           <Property Name="per" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="price" Type="money" Nullable="false" />
+          <Property Name="price" Type="int" Nullable="false" />
           <Property Name="vendorid" Type="int" Nullable="false" />
           <Property Name="manufacturerid" Type="int" Nullable="false" />
           <Property Name="categoryid" Type="int" Nullable="false" />
-          <Property Name="dicsount" Type="int" Nullable="false" />
+          <Property Name="discount" Type="int" Nullable="false" />
           <Property Name="amount" Type="int" Nullable="false" />
           <Property Name="description" Type="nvarchar(max)" Nullable="false" />
           <Property Name="picture" Type="nvarchar(max)" />
@@ -110,7 +117,7 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="roleid" Type="int" Nullable="false" />
-          <Property Name="fio" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="fioid" Type="int" Nullable="false" />
           <Property Name="login" Type="nvarchar" MaxLength="30" Nullable="false" />
           <Property Name="password" Type="nvarchar" MaxLength="30" Nullable="false" />
         </EntityType>
@@ -181,11 +188,11 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_product$_catagory$">
-          <End Role="Catagory" Type="Self.Catagory" Multiplicity="1" />
+        <Association Name="FK_product$_category$">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
           <End Role="Product" Type="Self.Product" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Catagory">
+            <Principal Role="Category">
               <PropertyRef Name="id" />
             </Principal>
             <Dependent Role="Product">
@@ -241,6 +248,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_user$_fio$">
+          <End Role="Fio" Type="Self.Fio" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fio">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="fioid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_user$_role$">
           <End Role="Role" Type="Self.Role" Multiplicity="1" />
           <End Role="User" Type="Self.User" Multiplicity="*" />
@@ -253,9 +272,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище up02_1ModelContainer">
-          <EntitySet Name="Catagory" EntityType="Self.Catagory" Schema="dbo" store:Type="Tables" />
+        <EntityContainer Name="Хранилище up02_2ModelContainer">
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Fio" EntityType="Self.Fio" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderProduct" EntityType="Self.OrderProduct" Schema="dbo" store:Type="Tables" />
@@ -287,8 +307,8 @@
             <End Role="Product" EntitySet="Product" />
             <End Role="OrderProduct" EntitySet="OrderProduct" />
           </AssociationSet>
-          <AssociationSet Name="FK_product$_catagory$" Association="Self.FK_product$_catagory$">
-            <End Role="Catagory" EntitySet="Catagory" />
+          <AssociationSet Name="FK_product$_category$" Association="Self.FK_product$_category$">
+            <End Role="Category" EntitySet="Category" />
             <End Role="Product" EntitySet="Product" />
           </AssociationSet>
           <AssociationSet Name="FK_product$_manufacturer$" Association="Self.FK_product$_manufacturer$">
@@ -307,6 +327,10 @@
             <End Role="Street" EntitySet="Street" />
             <End Role="PVZ" EntitySet="PVZ" />
           </AssociationSet>
+          <AssociationSet Name="FK_user$_fio$" Association="Self.FK_user$_fio$">
+            <End Role="Fio" EntitySet="Fio" />
+            <End Role="User" EntitySet="User" />
+          </AssociationSet>
           <AssociationSet Name="FK_user$_role$" Association="Self.FK_user$_role$">
             <End Role="Role" EntitySet="Role" />
             <End Role="User" EntitySet="User" />
@@ -316,14 +340,14 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="up02_1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="Catagory">
+      <Schema Namespace="up02_2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Category">
           <Key>
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Product" Relationship="Self.FK_product__catagory_" FromRole="Catagory" ToRole="Product" />
+          <Property Name="categoryid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_product__category_" FromRole="Category" ToRole="Product" />
         </EntityType>
         <EntityType Name="City">
           <Key>
@@ -332,6 +356,14 @@
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="city1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="PVZ" Relationship="Self.FK_pvz__city_" FromRole="City" ToRole="PVZ" />
+        </EntityType>
+        <EntityType Name="Fio">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fio1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="User" Relationship="Self.FK_user__fio_" FromRole="Fio" ToRole="User" />
         </EntityType>
         <EntityType Name="Manufacturer">
           <Key>
@@ -375,15 +407,15 @@
           <Property Name="id" Type="String" MaxLength="6" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="per" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="price" Type="Int32" Nullable="false" />
           <Property Name="vendorid" Type="Int32" Nullable="false" />
           <Property Name="manufacturerid" Type="Int32" Nullable="false" />
           <Property Name="categoryid" Type="Int32" Nullable="false" />
-          <Property Name="dicsount" Type="Int32" Nullable="false" />
+          <Property Name="discount" Type="Int32" Nullable="false" />
           <Property Name="amount" Type="Int32" Nullable="false" />
           <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="picture" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Catagory" Relationship="Self.FK_product__catagory_" FromRole="Product" ToRole="Catagory" />
+          <NavigationProperty Name="Category" Relationship="Self.FK_product__category_" FromRole="Product" ToRole="Category" />
           <NavigationProperty Name="Manufacturer" Relationship="Self.FK_product__manufacturer_" FromRole="Product" ToRole="Manufacturer" />
           <NavigationProperty Name="OrderProduct" Relationship="Self.FK_orderproduct__product_" FromRole="Product" ToRole="OrderProduct" />
           <NavigationProperty Name="Vendor" Relationship="Self.FK_product__vendor_" FromRole="Product" ToRole="Vendor" />
@@ -441,9 +473,10 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="roleid" Type="Int32" Nullable="false" />
-          <Property Name="fio" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="fioid" Type="Int32" Nullable="false" />
           <Property Name="login" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="password" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Fio" Relationship="Self.FK_user__fio_" FromRole="User" ToRole="Fio" />
           <NavigationProperty Name="Order" Relationship="Self.FK_order__user_" FromRole="User" ToRole="Order" />
           <NavigationProperty Name="Role" Relationship="Self.FK_user__role_" FromRole="User" ToRole="Role" />
         </EntityType>
@@ -455,11 +488,11 @@
           <Property Name="vendor1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Product" Relationship="Self.FK_product__vendor_" FromRole="Vendor" ToRole="Product" />
         </EntityType>
-        <Association Name="FK_product__catagory_">
-          <End Role="Catagory" Type="Self.Catagory" Multiplicity="1" />
+        <Association Name="FK_product__category_">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
           <End Role="Product" Type="Self.Product" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Catagory">
+            <Principal Role="Category">
               <PropertyRef Name="id" />
             </Principal>
             <Dependent Role="Product">
@@ -476,6 +509,18 @@
             </Principal>
             <Dependent Role="PVZ">
               <PropertyRef Name="cityid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_user__fio_">
+          <End Role="Fio" Type="Self.Fio" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fio">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="fioid" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -587,9 +632,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="up02_1Entities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="Catagory" EntityType="Self.Catagory" />
+        <EntityContainer Name="up02_2Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Category" EntityType="Self.Category" />
           <EntitySet Name="City" EntityType="Self.City" />
+          <EntitySet Name="Fio" EntityType="Self.Fio" />
           <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" />
           <EntitySet Name="Order" EntityType="Self.Order" />
           <EntitySet Name="OrderProduct" EntityType="Self.OrderProduct" />
@@ -601,13 +647,17 @@
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="User" EntityType="Self.User" />
           <EntitySet Name="Vendor" EntityType="Self.Vendor" />
-          <AssociationSet Name="FK_product__catagory_" Association="Self.FK_product__catagory_">
-            <End Role="Catagory" EntitySet="Catagory" />
+          <AssociationSet Name="FK_product__category_" Association="Self.FK_product__category_">
+            <End Role="Category" EntitySet="Category" />
             <End Role="Product" EntitySet="Product" />
           </AssociationSet>
           <AssociationSet Name="FK_pvz__city_" Association="Self.FK_pvz__city_">
             <End Role="City" EntitySet="City" />
             <End Role="PVZ" EntitySet="PVZ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_user__fio_" Association="Self.FK_user__fio_">
+            <End Role="Fio" EntitySet="Fio" />
+            <End Role="User" EntitySet="User" />
           </AssociationSet>
           <AssociationSet Name="FK_product__manufacturer_" Association="Self.FK_product__manufacturer_">
             <End Role="Manufacturer" EntitySet="Manufacturer" />
@@ -651,25 +701,33 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище up02_1ModelContainer" CdmEntityContainer="up02_1Entities">
-          <EntitySetMapping Name="Catagory">
-            <EntityTypeMapping TypeName="up02_1Model.Catagory">
-              <MappingFragment StoreEntitySet="Catagory">
+        <EntityContainerMapping StorageEntityContainer="Хранилище up02_2ModelContainer" CdmEntityContainer="up02_2Entities">
+          <EntitySetMapping Name="Category">
+            <EntityTypeMapping TypeName="up02_2Model.Category">
+              <MappingFragment StoreEntitySet="Category">
                 <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="categoryid" ColumnName="categoryid" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="City">
-            <EntityTypeMapping TypeName="up02_1Model.City">
+            <EntityTypeMapping TypeName="up02_2Model.City">
               <MappingFragment StoreEntitySet="City">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="city1" ColumnName="city" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Fio">
+            <EntityTypeMapping TypeName="up02_2Model.Fio">
+              <MappingFragment StoreEntitySet="Fio">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="fio1" ColumnName="fio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Manufacturer">
-            <EntityTypeMapping TypeName="up02_1Model.Manufacturer">
+            <EntityTypeMapping TypeName="up02_2Model.Manufacturer">
               <MappingFragment StoreEntitySet="Manufacturer">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="manufacturer1" ColumnName="manufacturer" />
@@ -677,7 +735,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Order">
-            <EntityTypeMapping TypeName="up02_1Model.Order">
+            <EntityTypeMapping TypeName="up02_2Model.Order">
               <MappingFragment StoreEntitySet="Order">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="orderdate" ColumnName="orderdate" />
@@ -690,7 +748,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderProduct">
-            <EntityTypeMapping TypeName="up02_1Model.OrderProduct">
+            <EntityTypeMapping TypeName="up02_2Model.OrderProduct">
               <MappingFragment StoreEntitySet="OrderProduct">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="orderid" ColumnName="orderid" />
@@ -700,7 +758,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Product">
-            <EntityTypeMapping TypeName="up02_1Model.Product">
+            <EntityTypeMapping TypeName="up02_2Model.Product">
               <MappingFragment StoreEntitySet="Product">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -709,7 +767,7 @@
                 <ScalarProperty Name="vendorid" ColumnName="vendorid" />
                 <ScalarProperty Name="manufacturerid" ColumnName="manufacturerid" />
                 <ScalarProperty Name="categoryid" ColumnName="categoryid" />
-                <ScalarProperty Name="dicsount" ColumnName="dicsount" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
                 <ScalarProperty Name="amount" ColumnName="amount" />
                 <ScalarProperty Name="description" ColumnName="description" />
                 <ScalarProperty Name="picture" ColumnName="picture" />
@@ -717,7 +775,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PVZ">
-            <EntityTypeMapping TypeName="up02_1Model.PVZ">
+            <EntityTypeMapping TypeName="up02_2Model.PVZ">
               <MappingFragment StoreEntitySet="PVZ">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="index" ColumnName="index" />
@@ -728,7 +786,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Role">
-            <EntityTypeMapping TypeName="up02_1Model.Role">
+            <EntityTypeMapping TypeName="up02_2Model.Role">
               <MappingFragment StoreEntitySet="Role">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="role1" ColumnName="role" />
@@ -736,7 +794,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Status">
-            <EntityTypeMapping TypeName="up02_1Model.Status">
+            <EntityTypeMapping TypeName="up02_2Model.Status">
               <MappingFragment StoreEntitySet="Status">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="status1" ColumnName="status" />
@@ -744,7 +802,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Street">
-            <EntityTypeMapping TypeName="up02_1Model.Street">
+            <EntityTypeMapping TypeName="up02_2Model.Street">
               <MappingFragment StoreEntitySet="Street">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="street1" ColumnName="street" />
@@ -752,7 +810,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="up02_1Model.sysdiagrams">
+            <EntityTypeMapping TypeName="up02_2Model.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -763,18 +821,18 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="User">
-            <EntityTypeMapping TypeName="up02_1Model.User">
+            <EntityTypeMapping TypeName="up02_2Model.User">
               <MappingFragment StoreEntitySet="User">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="roleid" ColumnName="roleid" />
-                <ScalarProperty Name="fio" ColumnName="fio" />
+                <ScalarProperty Name="fioid" ColumnName="fioid" />
                 <ScalarProperty Name="login" ColumnName="login" />
                 <ScalarProperty Name="password" ColumnName="password" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Vendor">
-            <EntityTypeMapping TypeName="up02_1Model.Vendor">
+            <EntityTypeMapping TypeName="up02_2Model.Vendor">
               <MappingFragment StoreEntitySet="Vendor">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="vendor1" ColumnName="vendor" />

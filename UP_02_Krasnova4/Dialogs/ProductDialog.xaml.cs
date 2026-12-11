@@ -32,7 +32,7 @@ namespace UP_02_Krasnova4.Dialogs
             _currentProduct = selectedProduct;
 
             // Загружаем справочники из БД (замените имена таблиц, если в EF они написаны с большой буквы)
-            CategoryCB.ItemsSource = Core.Context.Catagory.ToList();
+            CategoryCB.ItemsSource = Core.Context.Category.ToList();
             ManufacturerCB.ItemsSource = Core.Context.Manufacturer.ToList();
             VendorCB.ItemsSource = Core.Context.Vendor.ToList();
 
@@ -55,7 +55,7 @@ namespace UP_02_Krasnova4.Dialogs
                 PriceTB.Text = _currentProduct.price.ToString("0.##");
                 PerTB.Text = _currentProduct.per;
                 AmountTB.Text = _currentProduct.amount.ToString();
-                DiscountTB.Text = _currentProduct.dicsount.ToString(); // Опечатка 'dicsount' как в БД
+                DiscountTB.Text = _currentProduct.discount.ToString(); // Опечатка 'dicsount' как в БД
                 DescriptionTB.Text = _currentProduct.description;
 
                 _oldImageName = _currentProduct.picture;
@@ -171,7 +171,7 @@ namespace UP_02_Krasnova4.Dialogs
                 errors.AppendLine("• Выберите производителя из списка.");
             if (VendorCB.SelectedValue == null)
                 errors.AppendLine("• Выберите поставщика из списка.");
-            if (!decimal.TryParse(PriceTB.Text.Replace('.', ','), out decimal price) || price < 0)
+            if (!int.TryParse(PriceTB.Text.Replace('.', ','), out int price) || price < 0)
                 errors.AppendLine("• Цена должна быть неотрицательным числом (копейки вводятся через запятую).");
             if (string.IsNullOrWhiteSpace(PerTB.Text))
                 errors.AppendLine("• Укажите единицу измерения (например, шт.).");
@@ -206,7 +206,7 @@ namespace UP_02_Krasnova4.Dialogs
                 _currentProduct.price = price;
                 _currentProduct.per = PerTB.Text.Trim();
                 _currentProduct.amount = amount;
-                _currentProduct.dicsount = discount;
+                _currentProduct.discount = discount;
                 _currentProduct.description = DescriptionTB.Text.Trim();
 
                 if (!string.IsNullOrEmpty(_selectedNewImagePath))

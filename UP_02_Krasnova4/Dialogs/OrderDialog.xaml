@@ -56,7 +56,7 @@
 
         <!-- Клиент -->
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Клиент (User):" VerticalAlignment="Center" Margin="0,5"/>
-            <ComboBox x:Name="UserCB" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" DisplayMemberPath="fio" SelectedValuePath="id" Height="26" Margin="0,5"/>
+            <ComboBox x:Name="UserCB" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" DisplayMemberPath="Fio.fio1" SelectedValuePath="id" Height="26" Margin="0,5"/>
     </Grid>
 
     <!-- Блок 2: Панель добавления товара в заказ -->

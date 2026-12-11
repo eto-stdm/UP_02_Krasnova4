@@ -41,14 +41,10 @@
 
                 <!-- Фильтрация по скидке -->
                 <StackPanel Margin="0,0,15,5">
-                    <TextBlock Text="Размер скидки:"/>
-                    <ComboBox x:Name="DiscountFilterCB" Width="180" Height="28" SelectedIndex="0"
-                  SelectionChanged="Filter_Changed">
-                        <ComboBoxItem Content="Все диапазоны"/>
-                        <ComboBoxItem Content="0-11,99%"/>
-                        <ComboBoxItem Content="12-18,99%"/>
-                        <ComboBoxItem Content="19% и более"/>
-                    </ComboBox>
+                    <TextBlock Text="Поставщик:"/>
+                    <ComboBox x:Name="VendorFilterCB" Width="180" Height="28"
+              DisplayMemberPath="vendor1"
+              SelectionChanged="Filter_Changed"/>
                 </StackPanel>
                 <Button x:Name="ResetFilterBtn" Content="Сбросить фильтры" 
         Width="120" Height="28" VerticalAlignment="Bottom" Margin="0,0,0,5"
@@ -84,7 +80,7 @@
                             <TextBlock Text="{Binding per, StringFormat=Единица измерения: {0}}"/>
                             <TextBlock Text="{Binding amount, StringFormat=Количество на складе: {0} шт.}"/>
                         </StackPanel>
-                        <TextBlock Grid.Column="2" Text="{Binding dicsount, StringFormat=Скидка: {0}%}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/>
+                        <TextBlock Grid.Column="2" Text="{Binding discount, StringFormat=Скидка: {0}%}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>

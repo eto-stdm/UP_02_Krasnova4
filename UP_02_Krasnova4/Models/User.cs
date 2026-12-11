@@ -21,10 +21,11 @@ namespace UP_02_Krasnova4.Models
     
         public int id { get; set; }
         public int roleid { get; set; }
-        public string fio { get; set; }
+        public int fioid { get; set; }
         public string login { get; set; }
         public string password { get; set; }
     
+        public virtual Fio Fio { get; set; }
         public virtual ICollection<Order> Order { get; set; }
         public virtual Role Role { get; set; }
     }

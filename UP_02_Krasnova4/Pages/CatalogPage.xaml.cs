@@ -27,13 +27,18 @@ namespace UP_02_Krasnova4.Pages
         public CatalogPage()
         {
             InitializeComponent();
+            var vendors = Core.Context.Vendor.ToList();
+            vendors.Insert(0, new Vendor { id = 0, vendor1 = "Все поставщики" });
+            VendorFilterCB.ItemsSource = vendors;
+            VendorFilterCB.SelectedIndex = 0;
+
             ListBoxUpdate();
 
             if (Core.CurrentUser == null || Core.CurrentUser.roleid == 3) {
                 FilterSP.Visibility = Visibility.Hidden;
             }
 
-            if (Core.CurrentUser.roleid != 1)
+            if (Core.CurrentUser == null || Core.CurrentUser.roleid != 1)
             {
                 CRUDSP.Visibility = Visibility.Hidden;
             }
@@ -41,7 +46,7 @@ namespace UP_02_Krasnova4.Pages
 
         private void ListBoxUpdate()
         {
-            if (ProductsLB == null || SearchTB == null || SortCB == null || DiscountFilterCB == null)
+            if (ProductsLB == null || SearchTB == null || SortCB == null || VendorFilterCB == null)
                 return;
 
             var currentProducts = Core.Context.Product.ToList();
@@ -57,7 +62,7 @@ namespace UP_02_Krasnova4.Pages
                         p.name ?? "",
                         p.description ?? "",
                         p.per ?? "",
-                        p.Catagory != null ? p.Catagory.category : "",
+                        p.Category != null ? p.Category.categoryid : "",
                         p.Manufacturer != null ? p.Manufacturer.manufacturer1 : "",
                         p.Vendor != null ? p.Vendor.vendor1 : ""
                     ).ToLower();
@@ -66,17 +71,10 @@ namespace UP_02_Krasnova4.Pages
                 }).ToList();
             }
 
-            switch (DiscountFilterCB.SelectedIndex)
+            var selectedVendor = VendorFilterCB.SelectedItem as Vendor;
+            if (selectedVendor != null && selectedVendor.id != 0)
             {
-                case 1: // 0-11,99%
-                    currentProducts = currentProducts.Where(p => p.dicsount >= 0 && p.dicsount < 12).ToList();
-                    break;
-                case 2: // 12-18,99%
-                    currentProducts = currentProducts.Where(p => p.dicsount >= 12 && p.dicsount < 19).ToList();
-                    break;
-                case 3: // 19% и более
-                    currentProducts = currentProducts.Where(p => p.dicsount >= 19).ToList();
-                    break;
+                currentProducts = currentProducts.Where(p => p.vendorid == selectedVendor.id).ToList();
             }
 
             switch (SortCB.SelectedIndex)
@@ -85,8 +83,8 @@ namespace UP_02_Krasnova4.Pages
                 case 2: currentProducts = currentProducts.OrderByDescending(p => p.price).ToList(); break;
                 case 3: currentProducts = currentProducts.OrderBy(p => p.amount).ToList(); break;
                 case 4: currentProducts = currentProducts.OrderByDescending(p => p.amount).ToList(); break;
-                case 5: currentProducts = currentProducts.OrderBy(p => p.dicsount).ToList(); break;
-                case 6: currentProducts = currentProducts.OrderByDescending(p => p.dicsount).ToList(); break;
+                case 5: currentProducts = currentProducts.OrderBy(p => p.discount).ToList(); break;
+                case 6: currentProducts = currentProducts.OrderByDescending(p => p.discount).ToList(); break;
             }
 
             ProductsLB.ItemsSource = currentProducts;
@@ -108,7 +106,7 @@ namespace UP_02_Krasnova4.Pages
 
             SearchTB.Text = string.Empty;
             SortCB.SelectedIndex = 0;           // "Без сортировки"
-            DiscountFilterCB.SelectedIndex = 0; // "Все диапазоны"
+            VendorFilterCB.SelectedIndex = 0; // "Все диапазоны"
 
             _isResetting = false;
             ListBoxUpdate(); // Один раз обновляем весь список
