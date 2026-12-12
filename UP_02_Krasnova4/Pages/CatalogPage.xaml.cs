@@ -33,7 +33,7 @@ namespace UP_02_Krasnova4.Pages
                 FilterSP.Visibility = Visibility.Hidden;
             }
 
-            if (Core.CurrentUser.roleid != 1)
+            if (Core.CurrentUser == null || Core.CurrentUser.roleid != 1)
             {
                 CRUDSP.Visibility = Visibility.Hidden;
             }
